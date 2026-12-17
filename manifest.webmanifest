@@ -1,12 +1,11 @@
 {
-  "name": "The It Girl",
-  "short_name": "It Girl",
+  "name": "The It Girl 2027",
+  "short_name": "The It Girl",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#fff9fb",
-  "theme_color": "#f8e8ef",
-  "description": "Seu espaço para organizar, estudar e florescer.",
+  "background_color": "#fbf5f7",
+  "theme_color": "#f8eaf0",
+  "description": "Seu planner pessoal para 2027.",
   "icons": [
     {
       "src": "icon.svg",
