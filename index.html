@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e8ef">
+<meta name="description" content="The It Girl — seu espaço para organizar, estudar e florescer.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>The It Girl</title>
+<style>
+:root{--bg:#fff9fb;--panel:#fff;--ink:#493542;--muted:#987f8d;--pink:#d58eae;--deep:#a95f83;--soft:#f9eaf1;--line:#f0dce5;--shadow:0 12px 32px #71465c12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Georgia,serif;transition:.2s}
+body.midnight{--bg:#17141e;--panel:#231e2b;--ink:#f8edf3;--muted:#bba9b5;--pink:#d58eae;--deep:#e2a6c1;--soft:#352938;--line:#493747;--shadow:0 12px 32px #0003}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+.app{max-width:1120px;margin:auto;padding:18px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 22px}.brand small{letter-spacing:3px;color:var(--muted);font:10px Arial}.brand h1{font-size:29px;margin:3px 0}.brand h1 span{color:var(--deep);font-style:italic}.actions{display:flex;gap:8px}.iconbtn,.btn,.nav button,.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:10px 13px}.btn.primary{background:var(--deep);color:white;border-color:var(--deep)}.btn.small{padding:7px 10px;font-size:13px}.hero{background:linear-gradient(135deg,var(--soft),var(--panel));border:1px solid var(--line);border-radius:24px;padding:23px;margin-bottom:18px;box-shadow:var(--shadow)}.eyebrow{font:10px Arial;letter-spacing:3px;color:var(--deep)}.hero h2{font-size:27px;margin:8px 0 2px}.hero p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px}.stat b{display:block;font-size:22px;color:var(--deep)}.stat small{font:11px Arial;color:var(--muted)}
+.nav{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;margin-bottom:12px;scrollbar-width:thin}.nav button{white-space:nowrap;font:12px Arial}.nav button.active{background:var(--deep);color:white;border-color:var(--deep)}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel h3{font-size:19px;margin:0 0 12px}.panel p.sub{font:12px Arial;color:var(--muted);margin:-7px 0 12px}.wide{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font:11px Arial;color:var(--muted)}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--bg);color:var(--ink)}textarea{min-height:86px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}.item{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;background:var(--bg);border:1px solid var(--line);border-radius:13px}.item .content{flex:1;min-width:0}.item strong{display:block;overflow-wrap:anywhere}.item small{color:var(--muted);font:11px Arial}.item.done strong{text-decoration:line-through;opacity:.55}.item input[type=checkbox]{width:auto;margin-top:4px;accent-color:var(--deep)}.delete{border:0;background:transparent;color:var(--muted);padding:2px 5px}.empty{font:13px Arial;color:var(--muted);padding:12px 2px}.quicklinks{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.quicklinks button{text-align:left;background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:14px;color:var(--ink)}.quicklinks b{display:block;color:var(--deep);font-size:16px}.calendarhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.calendar div{text-align:center;padding:8px 1px;border-radius:10px;font:12px Arial}.calendar .dow{color:var(--muted);font-weight:bold}.calendar .day{background:var(--bg);border:1px solid var(--line);min-height:39px}.calendar .today{background:var(--soft);border:1px solid var(--deep);font-weight:bold}.calendar .has{box-shadow:inset 0 -3px var(--pink)}.muted{color:var(--muted)}.footer{text-align:center;color:var(--muted);font:11px Arial;margin-top:28px}
+@media(max-width:650px){.app{padding:13px 12px 100px}.brand h1{font-size:24px}.hero{padding:18px}.hero h2{font-size:23px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:19px}.formrow{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><small>YOUR OWN LITTLE UNIVERSE</small><h1>The <span>It Girl</span></h1></div>
+ <div class="actions"><button class="iconbtn" id="themeBtn" aria-label="Alternar tema">☾</button><button class="iconbtn" onclick="go('settings')" aria-label="Configurações">⚙</button></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">✧ YOUR NEXT CHAPTER ✧</div>
+ <h2 id="greeting">Um dia de cada vez. ♡</h2>
+ <p id="todayText">Seu espaço para organizar a vida e florescer no seu ritmo.</p>
+ <div class="stats"><div class="stat"><b id="taskStat">0</b><small>tarefas pendentes</small></div><div class="stat"><b id="goalStat">0</b><small>metas ativas</small></div><div class="stat"><b id="habitStat">0%</b><small>hábitos de hoje</small></div></div>
+</section>
+<nav class="nav" id="nav">
+ <button class="active" data-page="home">♡ Início</button><button data-page="calendar">▦ Calendário</button><button data-page="tasks">✓ Tarefas</button><button data-page="study">✎ Estudos</button><button data-page="goals">☆ Metas</button><button data-page="habits">♡ Hábitos</button><button data-page="diary">☾ Diário</button><button data-page="finance">＄ Finanças</button><button data-page="extras">✧ Extras</button><button data-page="settings">⚙ Ajustes</button>
+</nav>
+<main>
+<section class="page active" id="page-home">
+ <div class="grid">
+  <div class="panel"><h3>♡ Meu dia</h3><p class="sub" id="dateLabel"></p><div id="todayTasks" class="list"></div><button class="btn small" onclick="go('tasks')">Ver tarefas</button></div>
+  <div class="panel"><h3>✧ Atalhos</h3><div class="quicklinks"><button onclick="go('calendar')"><b>Calendário</b>Eventos & datas</button><button onclick="go('study')"><b>Study corner</b>Matérias & notas</button><button onclick="go('diary')"><b>Meu diário</b>Registros pessoais</button><button onclick="go('goals')"><b>Dream life</b>Metas & sonhos</button></div></div>
+  <div class="panel wide"><h3>♡ Lembrete gentil</h3><p>Você não precisa resolver tudo hoje. Pequenos passos também contam. Escolha uma prioridade e comece por ela.</p></div>
+ </div>
+</section>
+<section class="page" id="page-calendar">
+ <div class="panel"><div class="calendarhead"><button class="btn small" id="prevMonth">‹</button><h3 id="monthTitle" style="margin:0"></h3><button class="btn small" id="nextMonth">›</button></div><div class="calendar" id="calendarGrid"></div></div>
+ <div class="panel" style="margin-top:14px"><h3>Adicionar evento</h3><div class="formrow"><div class="field"><label>Nome</label><input id="eventName" placeholder="Ex.: prova de matemática"></div><div class="field"><label>Data</label><input id="eventDate" type="date"></div></div><button class="btn primary" onclick="addEvent()">Salvar evento</button><div id="eventList" class="list"></div></div>
+</section>
+<section class="page" id="page-tasks">
+ <div class="panel"><h3>✓ Minhas tarefas</h3><div class="formrow"><div class="field"><label>O que precisa fazer?</label><input id="taskName" placeholder="Escreva uma tarefa"></div><div class="field"><label>Prazo</label><input id="taskDate" type="date"></div></div><button class="btn primary" onclick="addTask()">Adicionar tarefa</button><div id="taskList" class="list"></div></div>
+ <div class="panel" style="margin-top:14px"><h3>♡ Notas rápidas</h3><textarea id="quickNote" placeholder="Anote uma ideia antes que ela escape..."></textarea></div>
+</section>
+<section class="page" id="page-study">
+ <div class="grid"><div class="panel"><h3>✎ Matérias</h3><div class="field"><label>Nome da matéria</label><input id="subjectName" placeholder="Ex.: Ergonomia"></div><button class="btn primary" onclick="addSubject()">Adicionar matéria</button><div id="subjectList" class="list"></div></div>
+ <div class="panel"><h3>☆ Notas</h3><div class="field"><label>Matéria</label><input id="gradeSubject" placeholder="Matéria"></div><div class="formrow"><div class="field"><label>Nota</label><input id="gradeValue" type="number" min="0" max="10" step=".1" placeholder="0 a 10"></div><div class="field"><label>Peso (opcional)</label><input id="gradeWeight" type="number" min=".1" step=".1" value="1"></div></div><button class="btn primary" onclick="addGrade()">Salvar nota</button><div id="gradeList" class="list"></div></div>
+ <div class="panel wide"><h3>❔ My Doubts</h3><div class="field"><label>Qual é sua dúvida?</label><textarea id="doubtText" placeholder="Escreva o que você quer entender..."></textarea></div><button class="btn primary" onclick="addDoubt()">Guardar dúvida</button><div id="doubtList" class="list"></div></div></div>
+</section>
+<section class="page" id="page-goals">
+ <div class="grid"><div class="panel"><h3>☆ Minhas metas</h3><div class="field"><label>Uma meta</label><input id="goalName" placeholder="O que você quer conquistar?"></div><button class="btn primary" onclick="addGoal()">Adicionar meta</button><div id="goalList" class="list"></div></div>
+ <div class="panel"><h3>♡ Bucket list</h3><div class="field"><label>Algo que quero viver</label><input id="bucketName" placeholder="Um sonho, passeio ou experiência"></div><button class="btn primary" onclick="addBucket()">Adicionar desejo</button><div id="bucketList" class="list"></div></div></div>
+</section>
+<section class="page" id="page-habits">
+ <div class="panel"><h3>♡ Habit tracker</h3><div class="field"><label>Hábito que quero cultivar</label><input id="habitName" placeholder="Ex.: ler 10 minutos"></div><button class="btn primary" onclick="addHabit()">Criar hábito</button><p class="sub" style="margin-top:14px">Marque quando concluir hoje. Amanhã começa uma nova contagem.</p><div id="habitList" class="list"></div></div>
+</section>
+<section class="page" id="page-diary">
+ <div class="grid"><div class="panel"><h3>☾ Meu diário</h3><div class="field"><label>Como foi seu dia?</label><textarea id="diaryText" placeholder="Escreva sem julgamentos..."></textarea></div><div class="field"><label>Meu humor</label><select id="mood"><option>😊 Feliz</option><option>🌷 Tranquila</option><option>😐 Normal</option><option>🥺 Sensível</option><option>😴 Cansada</option><option>✨ Animada</option></select></div><button class="btn primary" onclick="saveDiary()">Salvar registro</button></div>
+ <div class="panel"><h3>♡ Gratidão</h3><div class="field"><label>Três coisas boas de hoje</label><textarea id="gratitude" placeholder="Hoje eu gostei de..."></textarea></div><button class="btn primary" onclick="saveGratitude()">Guardar</button></div>
+ <div class="panel wide"><h3>Meus registros</h3><div id="diaryList" class="list"></div></div></div>
+</section>
+<section class="page" id="page-finance">
+ <div class="grid"><div class="panel"><h3>＄ Registrar movimentação</h3><div class="field"><label>Descrição</label><input id="moneyDesc" placeholder="Ex.: mesada, lanche"></div><div class="formrow"><div class="field"><label>Valor (R$)</label><input id="moneyValue" type="number" min="0" step=".01" placeholder="0,00"></div><div class="field"><label>Tipo</label><select id="moneyType"><option value="in">Entrada</option><option value="out">Saída</option></select></div></div><button class="btn primary" onclick="addMoney()">Salvar</button></div>
+ <div class="panel"><h3>Meu saldo registrado</h3><div style="font-size:30px;color:var(--deep);font-weight:bold" id="balance">R$ 0,00</div><p class="sub">Com base apenas nos registros adicionados.</p></div><div class="panel wide"><h3>Histórico</h3><div id="moneyList" class="list"></div></div></div>
+</section>
+<section class="page" id="page-extras">
+ <div class="grid"><div class="panel"><h3>♡ Wishlist</h3><div class="field"><label>Quero muito...</label><input id="wishName" placeholder="Item ou experiência"></div><button class="btn primary" onclick="addWish()">Adicionar</button><div id="wishList" class="list"></div></div>
+ <div class="panel"><h3>✧ Inspirações</h3><div class="field"><label>Link ou ideia inspiradora</label><input id="inspireName" placeholder="Cole um link ou escreva uma ideia"></div><button class="btn primary" onclick="addInspire()">Guardar</button><div id="inspireList" class="list"></div></div>
+ <div class="panel"><h3>⏳ Foco</h3><p class="sub">Um tempinho para se concentrar.</p><div style="font-size:38px;text-align:center;margin:12px" id="timer">25:00</div><div class="formrow"><button class="btn primary" onclick="startTimer()">Iniciar</button><button class="btn" onclick="resetTimer()">Reiniciar</button></div></div>
+ <div class="panel"><h3>✎ Uma frase para lembrar</h3><p>“Construa uma vida da qual você goste de estar presente.”</p></div></div>
+</section>
+<section class="page" id="page-settings">
+ <div class="grid"><div class="panel"><h3>Personalizar</h3><p class="sub">Escolha seu clima.</p><button class="btn" onclick="setTheme('pink')">♡ Daylight — rosa</button> <button class="btn" onclick="setTheme('night')">☾ Midnight</button></div>
+ <div class="panel"><h3>Backup dos seus dados</h3><p class="sub">Exporte uma cópia para guardar ou importe um backup anterior.</p><button class="btn primary" onclick="exportData()">Exportar backup</button><div class="field"><label>Importar backup JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><button class="btn" onclick="importData()">Importar backup</button></div>
+ <div class="panel wide"><h3>Sobre o The It Girl</h3><p>Seus registros ficam salvos neste navegador, neste aparelho. Exporte backups regularmente para não perder suas informações. A versão atual não sincroniza automaticamente entre dispositivos e não envia notificações quando o app está fechado.</p><p class="muted">Feito para seu próximo capítulo. ♡</p></div></div>
+</section>
+</main><div class="footer">THE IT GIRL · YOUR SPACE, YOUR PACE ♡</div>
+</div>
+<script>
+const KEY='theItGirl_2027_v1';
+const defaults={tasks:[],events:[],subjects:[],grades:[],doubts:[],goals:[],bucket:[],habits:[],diary:[],gratitude:[],money:[],wishes:[],inspire:[],quickNote:''};
+let db={...defaults};try{db={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now()+Math.random().toString(16).slice(2)}
+function dateBR(d){if(!d)return '';let [y,m,day]=d.split('-');return `${day}/${m}/${y}`}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+function addItem(arr,item){arr.push({id:id(),...item});save()}
+function removeItem(arr,key){let i=arr.findIndex(x=>x.id===key);if(i>=0){arr.splice(i,1);save()}}
+function toggleItem(arr,key,field='done'){let x=arr.find(x=>x.id===key);if(x){x[field]=!x[field];save()}}
+function renderList(target,arr,subFn=()=>'',check=false){$(target).innerHTML=arr.length?arr.map(x=>`<div class="item ${x.done?'done':''}">${check?`<input type="checkbox" ${x.done?'checked':''} onchange="toggleItemById('${target}','${x.id}')">`:''}<div class="content"><strong>${esc(x.name||x.title||x.text||x.desc||'Registro')}</strong>${subFn(x)?`<small>${esc(subFn(x))}</small>`:''}</div><button class="delete" aria-label="Excluir" onclick="deleteById('${target}','${x.id}')">×</button></div>`).join(''):'<div class="empty">Ainda não há registros por aqui. ♡</div>'}
+function sourceFor(target){return ({taskList:'tasks',todayTasks:'tasks',eventList:'events',subjectList:'subjects',gradeList:'grades',doubtList:'doubts',goalList:'goals',bucketList:'bucket',habitList:'habits',diaryList:'diary',moneyList:'money',wishList:'wishes',inspireList:'inspire'})[target]}
+function deleteById(target,key){let a=db[sourceFor(target)];removeItem(a,key)}
+function toggleItemById(target,key){toggleItem(db[sourceFor(target)],key)}
+function addTask(){let name=$('taskName').value.trim();if(!name)return;addItem(db.tasks,{name,date:$('taskDate').value,done:false});$('taskName').value=''}
+function addEvent(){let name=$('eventName').value.trim(),date=$('eventDate').value;if(!name||!date)return;addItem(db.events,{name,date});$('eventName').value=''}
+function addSubject(){let name=$('subjectName').value.trim();if(name)addItem(db.subjects,{name})}
+function addGrade(){let name=$('gradeSubject').value.trim(),value=Number($('gradeValue').value),weight=Number($('gradeWeight').value||1);if(!name||!Number.isFinite(value)||value<0||value>10||weight<=0)return alert('Confira a matéria, a nota (0 a 10) e o peso.');addItem(db.grades,{name:`${name}: ${value.toFixed(1)}`,value,weight})}
+function addDoubt(){let text=$('doubtText').value.trim();if(text){addItem(db.doubts,{text});$('doubtText').value=''}}
+function addGoal(){let name=$('goalName').value.trim();if(name)addItem(db.goals,{name,done:false})}
+function addBucket(){let name=$('bucketName').value.trim();if(name)addItem(db.bucket,{name,done:false})}
+function addHabit(){let name=$('habitName').value.trim();if(name)addItem(db.habits,{name,days:{}})}
+function addMoney(){let desc=$('moneyDesc').value.trim(),value=Number($('moneyValue').value),type=$('moneyType').value;if(!desc||!Number.isFinite(value)||value<=0)return;addItem(db.money,{desc,value,type,date:new Date().toISOString().slice(0,10)});$('moneyDesc').value='';$('moneyValue').value=''}
+function addWish(){let name=$('wishName').value.trim();if(name)addItem(db.wishes,{name})}
+function addInspire(){let name=$('inspireName').value.trim();if(name)addItem(db.inspire,{name})}
+function saveDiary(){let text=$('diaryText').value.trim();if(!text)return;addItem(db.diary,{text,mood:$('mood').value,date:new Date().toISOString().slice(0,10)});$('diaryText').value=''}
+function saveGratitude(){let text=$('gratitude').value.trim();if(text){addItem(db.gratitude,{text,date:new Date().toISOString().slice(0,10)});$('gratitude').value='';alert('Guardado com carinho. ♡')}}
+function renderAll(){
+ $('taskStat').textContent=db.tasks.filter(x=>!x.done).length;$('goalStat').textContent=db.goals.filter(x=>!x.done).length;
+ let done=db.habits.filter(h=>h.days&&h.days[new Date().toISOString().slice(0,10)]).length;$('habitStat').textContent=(db.habits.length?Math.round(done/db.habits.length*100):0)+'%';
+ let today=new Date().toISOString().slice(0,10);$('dateLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('todayTasks').innerHTML=db.tasks.filter(x=>!x.done&&(!x.date||x.date===today)).slice(0,5).map(x=>`<div class="item"><div class="content"><strong>${esc(x.name)}</strong><small>${x.date?dateBR(x.date):'Sem prazo'}</small></div></div>`).join('')||'<div class="empty">Nenhuma tarefa para hoje. Aproveite seu ritmo. ♡</div>';
+ renderList('taskList',db.tasks,x=>x.date?`Prazo: ${dateBR(x.date)}`:'Sem prazo',true);
+ renderList('eventList',db.events,x=>dateBR(x.date));renderList('subjectList',db.subjects);
+ renderList('gradeList',db.grades,x=>`Peso: ${x.weight||1}`);
+ renderList('doubtList',db.doubts);renderList('goalList',db.goals,()=>'',true);renderList('bucketList',db.bucket,()=>'',true);
+ $('habitList').innerHTML=db.habits.map(h=>`<div class="item"><input type="checkbox" ${h.days&&h.days[today]?'checked':''} onchange="markHabit('${h.id}')"><div class="content"><strong>${esc(h.name)}</strong><small>${h.days&&h.days[today]?'Feito hoje ♡':'Marque quando concluir hoje'}</small></div><button class="delete" onclick="deleteById('habitList','${h.id}')">×</button></div>`).join('')||'<div class="empty">Adicione seu primeiro hábito. ♡</div>';
+ renderList('diaryList',db.diary,x=>`${dateBR(x.date)} · ${x.mood||''}`);
+ $('moneyList').innerHTML=db.money.map(x=>`<div class="item"><div class="content"><strong>${esc(x.desc)} — ${x.type==='in'?'+':'−'} ${x.value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</strong><small>${dateBR(x.date)}</small></div><button class="delete" onclick="deleteById('moneyList','${x.id}')">×</button></div>`).join('')||'<div class="empty">Nenhuma movimentação registrada.</div>';
+ let balance=db.money.reduce((s,x)=>s+(x.type==='in'?x.value:-x.value),0);$('balance').textContent=balance.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ renderList('wishList',db.wishes);renderList('inspireList',db.inspire);
+ $('quickNote').value=db.quickNote||'';
+ renderCalendar();
+}
+function markHabit(key){let h=db.habits.find(x=>x.id===key);if(!h)return;h.days=h.days||{};let t=new Date().toISOString().slice(0,10);h.days[t]=!h.days[t];save()}
+$('quickNote').addEventListener('input',e=>{db.quickNote=e.target.value;localStorage.setItem(KEY,JSON.stringify(db))});
+let month=new Date().getMonth(),year=new Date().getFullYear();
+function renderCalendar(){let first=new Date(year,month,1).getDay(),count=new Date(year,month+1,0).getDate();$('monthTitle').textContent=new Date(year,month,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});let cells=['D','S','T','Q','Q','S','S'].map(x=>`<div class="dow">${x}</div>`);for(let i=0;i<first;i++)cells.push('<div></div>');for(let d=1;d<=count;d++){let key=`${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,isToday=key===new Date().toISOString().slice(0,10),has=db.events.some(e=>e.date===key);cells.push(`<div class="day ${isToday?'today':''} ${has?'has':''}">${d}</div>`)}$('calendarGrid').innerHTML=cells.join('')}
+$('prevMonth').onclick=()=>{month--;if(month<0){month=11;year--}renderCalendar()};$('nextMonth').onclick=()=>{month++;if(month>11){month=0;year++}renderCalendar()};
+function setTheme(t){document.body.classList.toggle('midnight',t==='night');localStorage.setItem('itGirlTheme',t);$('themeBtn').textContent=t==='night'?'☀':'☾'}
+$('themeBtn').onclick=()=>setTheme(document.body.classList.contains('midnight')?'pink':'night');
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='the-it-girl-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(){let f=$('importFile').files[0];if(!f)return alert('Escolha um arquivo JSON.');let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!data||typeof data!=='object')throw Error();db={...defaults,...data};save();alert('Backup importado! ♡')}catch(e){alert('Não foi possível ler esse backup.')}};r.readAsText(f)}
+let seconds=1500,interval=null;
+function drawTimer(){$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function startTimer(){if(interval)return;interval=setInterval(()=>{seconds--;drawTimer();if(seconds<=0){clearInterval(interval);interval=null;alert('Seu tempo de foco terminou. Pausa merecida! ♡')}},1000)}
+function resetTimer(){clearInterval(interval);interval=null;seconds=1500;drawTimer()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{}));
+setTheme(localStorage.getItem('itGirlTheme')||'pink');drawTimer();renderAll();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

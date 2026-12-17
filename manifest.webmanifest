@@ -1,0 +1,18 @@
+{
+  "name": "The It Girl",
+  "short_name": "It Girl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9fb",
+  "theme_color": "#f8e8ef",
+  "description": "Seu espaço para organizar, estudar e florescer.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
